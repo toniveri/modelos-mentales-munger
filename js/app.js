@@ -85,6 +85,12 @@ $$('main .section').forEach(s=>spy.observe(s));
 setLang(store.get('mm-lang')==='en'?'en':'es');
 route();
 
+/* Install button: shown only when the browser offers installation */
+let offer=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();offer=e;$('#install').hidden=false});
+addEventListener('appinstalled',()=>{offer=null;$('#install').hidden=true});
+$('#install').addEventListener('click',async()=>{if(!offer)return;const o=offer;offer=null;$('#install').hidden=true;await o.prompt()});
+
 /* Installed app: keeps working offline when hosted on its own site */
 navigator.serviceWorker?.register('sw.js').catch(()=>{});
 }
