@@ -4,7 +4,7 @@ Los modelos mentales de Charlie Munger, en español e inglés. App web instalabl
 
 Sitio estático sin compilación: abre `index.html` o publícalo en GitHub Pages.
 
-- `index.html`: contenido en español; el inglés de cada texto está en su atributo `data-en`.
+- `index.html`: contenido en inglés (idioma por defecto); el español de cada texto está en su atributo `data-es`.
 - `css/styles.css`: diseño, con modo claro y oscuro.
 - `js/app.js`: idioma, tema, buscador, entramado y artículos.
 - `manifest.json`, `sw.js`, `icons/`: instalación como app y uso sin conexión.

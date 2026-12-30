@@ -2,11 +2,11 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 const root=document.documentElement;
-let lang='es',active=0;
+let lang='en',active=0;
 
-/* The page is written in Spanish; each element's English text sits in its data-en attribute. */
-const texts=$$('[data-en]').map(e=>({e,es:e.innerHTML,en:e.dataset.en}));
-const attrs=$$('[data-en-label],[data-en-placeholder]').flatMap(e=>[['aria-label',e.dataset.enLabel],['placeholder',e.dataset.enPlaceholder]].filter(a=>a[1]).map(([n,en])=>({e,n,en,es:e.getAttribute(n)})));
+/* The page is written in English; each element's Spanish text sits in its data-es attribute. */
+const texts=$$('[data-es]').map(e=>({e,en:e.innerHTML,es:e.dataset.es}));
+const attrs=$$('[data-es-label],[data-es-placeholder]').flatMap(e=>[['aria-label',e.dataset.esLabel],['placeholder',e.dataset.esPlaceholder]].filter(a=>a[1]).map(([n,es])=>({e,n,es,en:e.getAttribute(n)})));
 const TITLE={es:'Modelos mentales de Munger',en:"Munger's mental models"};
 
 /* Latticework wheel */
@@ -35,12 +35,18 @@ function setLang(l){lang=l;root.lang=l;
  for(const t of texts)t.e.innerHTML=t[l];
  for(const a of attrs)a.e.setAttribute(a.n,a[l]);
  for(const x of ['es','en'])$('#lang-'+x).setAttribute('aria-pressed',x===l);
- document.title=TITLE[l];pick(active);search()}
+ document.title=TITLE[l];themeLabel();pick(active);search()}
 for(const x of ['es','en'])$('#lang-'+x).addEventListener('click',()=>{setLang(x);store.set('mm-lang',x)});
 
-/* Theme */
+/* Light and dark mode: the icon shows the mode a click switches to */
 const saved=store.get('mm-theme');if(saved)root.dataset.theme=saved;
-$('#theme').addEventListener('click',()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';store.set('mm-theme',root.dataset.theme)});
+const system=matchMedia('(prefers-color-scheme:dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
+function themeLabel(){const d=isDark(),b=$('#theme'),t=lang==='es'?(d?'Modo claro':'Modo oscuro'):(d?'Light mode':'Dark mode');
+ b.classList.toggle('dark',d);b.title=t;b.setAttribute('aria-label',t)}
+$('#theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';store.set('mm-theme',root.dataset.theme)});
+system.addEventListener('change',themeLabel);
+const themeWatch=new MutationObserver(themeLabel);themeWatch.observe(root,{attributeFilter:['data-theme']});
 
 /* Search: whole text of the current language, accents ignored */
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -82,7 +88,7 @@ addEventListener('hashchange',route);
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$('nav a').forEach(a=>a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}),{rootMargin:'-30% 0px -65%'});
 $$('main .section').forEach(s=>spy.observe(s));
 
-setLang(store.get('mm-lang')==='en'?'en':'es');
+setLang(store.get('mm-lang')==='es'?'es':'en');
 route();
 
 /* Install button: shown only when the browser offers installation */
