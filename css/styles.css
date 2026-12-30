@@ -2,7 +2,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#fffefd,#190a0d);--alt:light-dark(#f8efee,#230f14);--ink:light-dark(#241418,#f2e5e0);--soft:light-dark(#6a5257,#c0a5a6);
 --red:light-dark(#6d1526,#e8a5a0);--rule:light-dark(#dcc6c6,#4b2830);
---bind:#560f1d;--bind2:#3d0812;--gilt:#e0b862;--page:#fff6ee;
+--cover:light-dark(#6d1526,#0e0507);--glow:light-dark(#942a40,#2b0b13);--field:light-dark(#4d0b18,#1d080d);--bind:#560f1d;--bind2:#3d0812;--gilt:#e0b862;--page:#fff6ee;
 --disp:"Libre Caslon Display","Big Caslon",Georgia,serif;--text:"Libre Caslon Text",Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -17,7 +17,7 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--gilt);outline-offset:2px}
 
 /* Masthead */
-.mast,nav,header#top,footer{background:var(--bind);color:var(--page);padding-inline:max(5vw,16px)}
+.mast,nav,header#top,footer{background:var(--cover);color:var(--page);padding-inline:max(5vw,16px)}
 .mast{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px}
 .brand{font:400 22px/1.15 var(--disp);color:inherit;text-decoration:none}
 .tools{display:flex;gap:8px;flex:none}
@@ -33,12 +33,12 @@ nav a:hover,nav a[aria-current]{color:var(--gilt);box-shadow:inset 0 -3px var(--
 @media(min-width:900px){nav{position:sticky;top:0}}
 
 /* Opening page */
-header#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 5vw;align-items:center;padding-block:28px 0;background:radial-gradient(circle at 74% 42%,#7a1a2c,var(--bind) 58%)}
+header#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px 5vw;align-items:center;padding-block:28px 0;background:radial-gradient(circle at 74% 42%,var(--glow),var(--cover) 58%)}
 h1{font-size:clamp(36px,5vw,64px);line-height:1.04}
 .intro>p{font-size:18px;font-style:italic;margin:18px 0 28px;max-width:32em;color:#f3d9d0}
 .find{position:relative;max-width:440px}
 .find label{display:block;font-size:15px;margin-bottom:6px}
-.find input{width:100%;height:50px;padding:0 14px;border:1px solid var(--gilt);border-radius:0;background:#3d0812;color:var(--page);font-size:16px}
+.find input{width:100%;height:50px;padding:0 14px;border:1px solid var(--gilt);border-radius:0;background:var(--field);color:var(--page);font-size:16px}
 .find input::placeholder{color:#d3aaa6}
 #hits{position:absolute;z-index:9;inset:100% 0 auto;background:var(--bg);color:var(--ink);border:1px solid var(--gilt);max-height:340px;overflow:auto;box-shadow:0 14px 30px #0006}
 #hits p{padding:14px}
@@ -52,7 +52,7 @@ figure{text-align:center}
 #wheel .str.on{opacity:1;stroke-width:1.5}
 #wheel .ring{fill:none;stroke:var(--gilt)}
 #wheel g[role=button]{cursor:pointer;outline:0}
-#wheel .disc{fill:var(--bind2);stroke:var(--gilt);stroke-width:2;transition:fill .25s}
+#wheel .disc{fill:var(--field);stroke:var(--gilt);stroke-width:2;transition:fill .25s}
 #wheel g .ic{fill:none;stroke:var(--gilt);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #wheel g[aria-pressed=true] .disc{fill:var(--gilt)}
 #wheel g[aria-pressed=true] .ic{stroke:var(--bind2)}
