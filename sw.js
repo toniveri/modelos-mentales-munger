@@ -1,6 +1,6 @@
 /* Network first, saved copy when offline. */
-const CACHE='modelos-v1';
-const FILES=['./','index.html','css/styles.css','js/app.js','manifest.json','icons/icon-192.png','icons/icon-512.png'];
+const CACHE='modelos-v2';
+const FILES=['./','index.html','css/styles.css?v=2','js/app.js?v=2','manifest.json','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('modelos-')&&x!==CACHE).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

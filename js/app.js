@@ -35,18 +35,18 @@ function setLang(l){lang=l;root.lang=l;
  for(const t of texts)t.e.innerHTML=t[l];
  for(const a of attrs)a.e.setAttribute(a.n,a[l]);
  for(const x of ['es','en'])$('#lang-'+x).setAttribute('aria-pressed',x===l);
- document.title=TITLE[l];themeLabel();pick(active);search()}
+ document.title=TITLE[l];setMode();pick(active);search()}
 for(const x of ['es','en'])$('#lang-'+x).addEventListener('click',()=>{setLang(x);store.set('mm-lang',x)});
 
-/* Light and dark mode: the icon shows the mode a click switches to */
-const saved=store.get('mm-theme');if(saved)root.dataset.theme=saved;
+/* Light and dark mode: the reader's own choice wins, then the host page's theme, then the system's */
 const system=matchMedia('(prefers-color-scheme:dark)');
-const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':system.matches;
-function themeLabel(){const d=isDark(),b=$('#theme'),t=lang==='es'?(d?'Modo claro':'Modo oscuro'):(d?'Light mode':'Dark mode');
- b.classList.toggle('dark',d);b.title=t;b.setAttribute('aria-label',t)}
-$('#theme').addEventListener('click',()=>{root.dataset.theme=isDark()?'light':'dark';store.set('mm-theme',root.dataset.theme)});
-system.addEventListener('change',themeLabel);
-const themeWatch=new MutationObserver(themeLabel);themeWatch.observe(root,{attributeFilter:['data-theme']});
+let choice=store.get('mm-theme');
+function setMode(){const host=root.dataset.theme,m=choice||(host==='dark'||host==='light'?host:system.matches?'dark':'light');
+ root.dataset.mode=m;
+ const d=m==='dark',b=$('#theme'),t=lang==='es'?(d?'Modo claro':'Modo oscuro'):(d?'Light mode':'Dark mode');b.title=t;b.setAttribute('aria-label',t)}
+$('#theme').addEventListener('click',()=>{choice=root.dataset.mode==='dark'?'light':'dark';store.set('mm-theme',choice);setMode()});
+system.addEventListener('change',setMode);
+const themeWatch=new MutationObserver(setMode);themeWatch.observe(root,{attributeFilter:['data-theme']});
 
 /* Search: whole text of the current language, accents ignored */
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();

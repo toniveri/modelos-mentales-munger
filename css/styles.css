@@ -1,10 +1,10 @@
 /* Classic almanack look: oxblood binding, white pages, gilt lines, Caslon type */
-:root{color-scheme:light dark;
---bg:light-dark(#fffefd,#190a0d);--alt:light-dark(#f8efee,#230f14);--ink:light-dark(#241418,#f2e5e0);--soft:light-dark(#6a5257,#c0a5a6);
---red:light-dark(#6d1526,#e8a5a0);--rule:light-dark(#dcc6c6,#4b2830);
---cover:light-dark(#6d1526,#0e0507);--glow:light-dark(#942a40,#2b0b13);--field:light-dark(#4d0b18,#1d080d);--bind:#560f1d;--bind2:#3d0812;--gilt:#e0b862;--page:#fff6ee;
+:root{color-scheme:light;
+--bg:#fffefd;--alt:#f8efee;--ink:#241418;--soft:#6a5257;
+--red:#6d1526;--rule:#dcc6c6;
+--cover:#6d1526;--glow:#942a40;--field:#4d0b18;--bind:#560f1d;--bind2:#3d0812;--gilt:#e0b862;--page:#fff6ee;
 --disp:"Libre Caslon Display","Big Caslon",Georgia,serif;--text:"Libre Caslon Text",Georgia,serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-mode=dark]{color-scheme:dark;--bg:#190a0d;--alt:#230f14;--ink:#f2e5e0;--soft:#c0a5a6;--red:#e8a5a0;--rule:#4b2830;--cover:#0e0507;--glow:#2b0b13;--field:#1d080d}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--text);overflow-x:clip}
@@ -25,7 +25,7 @@ button{cursor:pointer}
 .seg button,#theme{min-width:44px;height:44px;background:none;border:0;color:var(--page)}
 .seg [aria-pressed=true]{background:var(--gilt);color:var(--bind2);font-weight:700}
 #install{height:44px;padding:0 14px;border:0;background:var(--gilt);color:var(--bind2);font-weight:700}
-#theme .sun,#theme.dark .moon{display:none}#theme.dark .sun{display:block}
+#theme .sun,[data-mode=dark] #theme .moon{display:none}[data-mode=dark] #theme .sun{display:block}
 #theme{border:1px solid var(--gilt);display:grid;place-items:center}
 nav{display:flex;gap:26px;overflow-x:auto;border-block:1px solid #e0b86266;position:relative;z-index:5}
 nav a{flex:none;color:inherit;text-decoration:none;line-height:46px;font-size:15px}
